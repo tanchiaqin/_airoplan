@@ -1,5 +1,5 @@
 // =========================================================================
-// Project: AIRO-PLAN Dual-Mode Delivery Robot (Basic Challenge Final Code)
+// Project: AIRO-PLAN Dual-Mode Delivery Robot (Basic Challenge)
 // Controller: Raspberry Pi Pico W + Cytron Robo Pico / Maker Pi Pico
 // Communication: Built-in Classic Bluetooth (SerialBT) + Wi-Fi Web Remote
 // Color Sensor: GY-31 (TCS3200) -> OUT=GP26, S2=GP27, S3=GP28 (S0=3V3, S1=GND)
@@ -355,8 +355,8 @@ break;
 }
 // ================= GY-31 (TCS3200) COLOR DETECTION =================
 
-// Replace these with your sensor's readings over WHITE paper
-// (Run calibrateWhite() in setup() or print raw values once to set them)
+
+
 unsigned long whiteRed   = 55;
 unsigned long whiteGreen = 52;
 unsigned long whiteBlue  = 42;
@@ -375,7 +375,6 @@ unsigned long readChannelPulse(uint8_t s2State, uint8_t s3State) {
   return sum / 4;
 }
 
-// Optional: Call this once in setup() while sensor is over white paper
 void calibrateWhite() {
   unsigned long r = readChannelPulse(LOW, LOW);
   unsigned long g = readChannelPulse(HIGH, HIGH);
@@ -544,7 +543,3 @@ break;
 }
 }
 
-/*<FollowUp>
-Once you upload this finalized code and test it with your GY-31 sensor wired to GP26/27/28, let me know:
-* *Whether the GY-31 detects your Red, Blue, and Green papers accurately* in the Serial Monitor or if any pulse threshold needs slight tuning
-</FollowUp>*/
